@@ -344,7 +344,7 @@ class Blob(AuthCatalogObject):
         if (not id and not name) or (id and name):
             raise TypeError("Must specify exactly one of id or name parameters")
         if not id:
-            id = f"{storage_type}/{Blob.namespace_id(namespace)}/{name}"
+            id = f"{storage_type}/{Blob.namespace_id(namespace, client=client)}/{name}"
         return super(cls, Blob).get(
             id, client=client, request_params=request_params, headers=headers
         )
@@ -406,7 +406,7 @@ class Blob(AuthCatalogObject):
         if (not id and not name) or (id and name):
             raise TypeError("Must specify exactly one of id or name parameters")
         if not id:
-            namespace = cls.namespace_id(namespace)
+            namespace = cls.namespace_id(namespace, client=client)
             id = f"{storage_type}/{namespace}/{name}"
             kwargs["storage_type"] = storage_type
             kwargs["namespace"] = namespace
@@ -483,7 +483,9 @@ class Blob(AuthCatalogObject):
         DeletedObjectError
             If this blob was deleted.
         """
-        self.namespace = self.__class__.namespace_id(self.namespace)
+        self.namespace = self.__class__.namespace_id(
+            self.namespace, client=self._client
+        )
         if not self.name:
             raise ValueError("name field required")
         if not self.storage_state:
@@ -548,7 +550,9 @@ class Blob(AuthCatalogObject):
         DeletedObjectError
             If this blob was deleted.
         """
-        self.namespace = self.__class__.namespace_id(self.namespace)
+        self.namespace = self.__class__.namespace_id(
+            self.namespace, client=self._client
+        )
         if not self.name:
             raise ValueError("name field required")
         if not self.storage_state:
@@ -857,7 +861,7 @@ class Blob(AuthCatalogObject):
         if (not id and not name) or (id and name):
             raise TypeError("Must specify exactly one of id or name parameters")
         if not id:
-            id = f"{storage_type}/{cls.namespace_id(namespace)}/{name}"
+            id = f"{storage_type}/{cls.namespace_id(namespace, client=client)}/{name}"
 
         dest = None
         if stream:
