@@ -29,6 +29,12 @@ The documentation for the latest release can be found at [https://docs.earthone.
 Changelog
 =========
 
+## [6.2.2] - 2026-12-03
+
+## Catalog
+
+- Bug fix in determining namespace during blob upload when an external client is provided
+
 ## [6.2.1] - 2026-11-25
 
 ## General
